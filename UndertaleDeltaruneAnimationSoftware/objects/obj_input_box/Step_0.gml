@@ -1,4 +1,12 @@
+if(!variable_instance_exists(id,"snap_to_gui")){
+	snap_to_gui = false;	
+}
+
 var pos = world_to_gui(x, y);
+if(snap_to_gui){
+	pos = [x,y]	
+}
+
 var _mouse_gui_x = device_mouse_x_to_gui(0);
 
 var text_x = pos[0] + text_offset;
@@ -16,6 +24,7 @@ if (mouse_check_button_pressed(mb_left)) {
 			holding_camera_hostage = true;
 			obj_camera_focus_dot.controllable = false;
 		}
+		// TODO: Fix bug where input box holds hostage too well and makes it so cutscene editor goes away but this does not
 		if(owner.destroy_click_off){
 			holding_gui_box_hostage = true;
 			owner.destroy_click_off = false;
@@ -170,4 +179,5 @@ if (!instance_exists(owner)) {
 }else{
 	follow_original_owner();
 }
+
 

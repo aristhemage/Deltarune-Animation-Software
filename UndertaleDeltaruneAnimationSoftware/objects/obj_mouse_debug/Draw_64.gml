@@ -1,0 +1,1 @@
+draw_text(mouse_x,mouse_y,"Mouse X: " + string(mouse_x)+ "\nMouse Y:" + string(mouse_y))

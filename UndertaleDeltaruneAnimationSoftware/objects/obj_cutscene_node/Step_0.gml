@@ -1,3 +1,21 @@
+// Load data
+if(!loaded){
+	switch(type){
+		case ACTION.START_NODE:
+			sprite_index = spr_play;
+		break;
+		case ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT:
+			sprite_index = spr_move_actor_direct_checkpoint;
+			actor_name = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][0];	
+			checkpoint_name = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][1];	
+			spd = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][2];	
+		break;
+	}
+	loaded = true;
+}
+
+
+
 if(!instance_exists(owner)){
 	instance_destroy();	
 }
@@ -86,9 +104,81 @@ if(!mouse_check_button(mb_left)){
 	}
 }
 
-// Choices
+
+// Opening menu
+if(gui_mouse_hover_sprite(x,y,spr_action_box)){
+	if(mouse_check_button_released(mb_left) && double_tap_timer <= 0){
+		double_tap_timer = 10;
+	}
+
+	if(double_tap_timer > 0){
+		double_tap_timer--;	
+		if(mouse_check_button_pressed(mb_left)){
+			var gui_box = -1;
+			if(type != ACTION.START_NODE){
+				gui_box = create_guibox(spr_action_box,x+100,y+32,BOXTYPE.BACKGROUND,false,false,true,,-2000);
+				gui_box.image_xscale = 4;
+				gui_box.image_yscale = 6;
+			}
+			
+			// Node options
+			switch(type){
+				case ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT:
+				
+				// Actor name
+				create_gui_text(x + 100, y + 32, "Actor name", -3000, 0.5, fa_left, , , gui_box, true);
+
+				create_input_box( x + 100,y + 64,gui_box,actor_name,
+				    function() {
+				        var node = owner.owner;
+
+				        if (!instance_exists(node)) return;
+
+				        node.actor_name = input;
+				        search_feature(search_options);
+				    },
+				    obj_master.current_actors,,,true
+				);
+				
+				// Checkpoint Name
+				create_gui_text(x + 100, y + 128, "Checkpoint name", -3000, 0.5, fa_left, , , gui_box, true);
+
+				create_input_box( x + 100,y + 160,gui_box,checkpoint_name,
+				    function() {
+				        var node = owner.owner;
+
+				        if (!instance_exists(node)) return;
+
+				        node.checkpoint_name = input;
+				        search_feature(search_options);
+				    },
+				    obj_master.current_checkpoints,,,true
+				);
+				
+				// Speed
+				create_gui_text(x + 100, y + 224, "Speed", -3000, 0.5, fa_left, , , gui_box, true);
+
+				create_input_box( x + 100,y + 224+32,gui_box,spd,
+				    function() {
+				        var node = owner.owner;
+
+				        if (!instance_exists(node)) return;
+
+				        node.spd = input;
+				    },
+				    ,,,true
+				);
+				break;
+			}
+		}
+	}
+}
+
+// Save to data
 switch(type){
-	case ACTION.START_NODE:
-		sprite_index = spr_play;
+	case ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT:
+		data = [actor_name,checkpoint_name,spd]
 	break;
 }
+
+

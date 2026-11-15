@@ -20,6 +20,7 @@ if (box == noone || box == -1) {
 
     name_box.exit_comm = method(name_box, function() {
         var checkpoint = find_original_owner(id);
+		obj_master.current_checkpoints = [];
         if (instance_exists(checkpoint)) checkpoint.checkpoint_id = input;
     });
 
@@ -59,3 +60,4 @@ if (box == noone || box == -1) {
 	    draw_list(id);
 	});
 }
+

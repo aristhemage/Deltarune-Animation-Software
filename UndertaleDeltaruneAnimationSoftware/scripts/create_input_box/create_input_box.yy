@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"create_input_box",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"create_input_box",
+  "parent":{
+    "name":"GUI",
+    "path":"folders/Scripts/Frontend/GUI.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

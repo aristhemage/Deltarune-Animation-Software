@@ -14,3 +14,6 @@ frict = 0.90;
 selected = false;
 dx_select = 0;
 dy_select = 0;
+
+double_tap_timer = 0;
+

@@ -1,4 +1,7 @@
 var pos = world_to_gui(x, y);
+if(snap_to_gui){
+	pos = [x,y]	
+}
 
 var text_x = pos[0] + text_offset;
 var text_y = pos[1];
@@ -55,10 +58,12 @@ if (selected) {
 }
 
 // Extra things to draw, used in search query:
-if (variable_instance_exists(id, "draw_callback")) {
-    if (is_callable(draw_callback)) {
-        draw_callback();
-    }
+if(selected){
+	if (variable_instance_exists(id, "draw_callback")) {
+	    if (is_callable(draw_callback)) {
+	        draw_callback();
+	    }
+	}
 }
 
 var mx = device_mouse_x_to_gui(0);

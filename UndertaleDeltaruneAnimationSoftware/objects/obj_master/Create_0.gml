@@ -204,3 +204,5 @@ colours = [
 
 node_selected = noone;
 cutscene_data = [];
+current_actors = [];
+current_checkpoints = []

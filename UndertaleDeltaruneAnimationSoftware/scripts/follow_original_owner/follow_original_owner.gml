@@ -9,13 +9,15 @@ function follow_original_owner(){
 			offset_set = false;
 		}
 		
-		if(!offset_set){
+		if(instance_exists(master)){
+			if(!offset_set){
 
-			x_offset = x-master.x;
-			y_offset = y-master.y;
-			offset_set = true;
-		}else{
-			x = master.x + x_offset;
-			y = master.y + y_offset;
+				x_offset = x-master.x;
+				y_offset = y-master.y;
+				offset_set = true;
+			}else{
+				x = master.x + x_offset;
+				y = master.y + y_offset;
+			}
 		}
 }

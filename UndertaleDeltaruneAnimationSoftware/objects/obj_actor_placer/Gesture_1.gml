@@ -9,17 +9,12 @@ if (box == noone || box == -1) {
     // Actor Name
     create_gui_text(x + 35, y - 30, "Actor Name", -99, 0.5, fa_left, , , box);
 
-    var name_box = instance_create_depth(x + 34, y - 20, -1, obj_input_box, {
-        owner: box,
-        input: actor_id
-    });
-
-    name_box.results = [];
-    name_box.result_boxes = [];
-    name_box.search_options = [];
-
-    name_box.exit_comm = method(name_box, function() {
+    create_input_box(x + 34, y - 20, box, actor_id, function() {
         var actor = find_original_owner(id);
+		/* Wipe entire list. I know kinda bad but it repopulates by all the actors. I assume this
+			Won't be a real issue unless there are thousands of actors
+		*/
+		obj_master.current_actors = []
         if (instance_exists(actor)) actor.actor_id = input;
     });
 
@@ -31,30 +26,19 @@ if (box == noone || box == -1) {
         if (instance_exists(actor)) actor.auto_walk = checked;
     };
 
-    create_gui_checkbox(x + 70, y + 5, auto_walk, -99, 2, box, exit_command_2);
+    create_gui_checkbox(x + 70, y + 5, auto_walk, -99, 2, box, exit_comm);
 
     // Character
     create_gui_text(x + 35, y + 15, "Character", -99, 0.5, fa_left, , , box);
 
-    var character_box = instance_create_depth(x + 34, y + 28, -1, obj_input_box, {
-        owner: box,
-        input: character_selected
-    });
-
-    character_box.results = [];
-    character_box.result_boxes = [];
-    character_box.search_options = obj_master.list_chars;
-
-    character_box.exit_comm = method(character_box, function() {
+    create_input_box(x + 34, y + 28, box, character_selected, function() {
         var actor = find_original_owner(id);
         if (!instance_exists(actor)) return;
 
         actor.character_selected = input;
 
-        // Refresh character search results.
         search_feature(search_options);
 
-        // Find the sprite actions supported by this character.
         var valid_actions = [];
         var actions = obj_master.animation_actions;
         var sprites = scr_get_character_sprites(string_lower(input));
@@ -64,52 +48,31 @@ if (box == noone || box == -1) {
             if (sprites[$ action] != -1) array_push(valid_actions, action);
         }
 
-        // Update the sprite selector without changing the character selector.
         if (variable_instance_exists(actor, "sprite_box_ref") && instance_exists(actor.sprite_box_ref)) {
             actor.sprite_box_ref.search_options = valid_actions;
             actor.sprite_box_ref.results = [];
             actor.sprite_box_ref.result_boxes = [];
             actor.sprite_box_ref.input = actor.sprite_selected;
         }
-    });
-
-    character_box.draw_callback = method(character_box, function() {
-        draw_list(id);
-    });
+    }, obj_master.list_chars);
 
     // Starting Sprite
     create_gui_text(x + 30, y + 45, "Starting Sprite", -19, 0.5, fa_left, , , box);
-	
 
-    var sprite_box = instance_create_depth(x + 34, y + 60, -1, obj_input_box, {
-        owner: box,
-        input: sprite_selected
-    });
-
-    sprite_box.results = [];
-    sprite_box.result_boxes = [];
-    sprite_box.search_options = [];
-	
-	sprite_box.special_action = function() {
-	    var sprite_name = "spr_" + string_lower(character_selected) + "_" + string_lower(sprite_selected);
-	    var sprite_id = asset_get_index(sprite_name);
-
-	    if (sprite_id != -1) sprite_index = sprite_id;
-	}
-	
-    sprite_box.exit_comm = method(sprite_box, function() {
+    sprite_box_ref = create_input_box(x + 34, y + 60, box, sprite_selected, function() {
         var actor = find_original_owner(id);
-        if (instance_exists(actor)) actor.sprite_selected = input;
+        if (!instance_exists(actor)) return;
+
+        actor.sprite_selected = input;
 
         search_feature(search_options);
-    });
+    }, [], function() {
+        var actor = find_original_owner(id);
+        if (!instance_exists(actor)) return;
 
-    sprite_box.draw_callback = method(sprite_box, function() {
-        draw_list(id);
-    });
+        var sprite_name = "spr_" + string_lower(actor.character_selected) + "_" + string_lower(input);
+        var sprite_id = asset_get_index(sprite_name);
 
-    // Store the sprite input box on this actor placer instance.
-    sprite_box_ref = sprite_box;
-	
-	
+        if (sprite_id != -1) actor.sprite_index = sprite_id;
+    });
 }

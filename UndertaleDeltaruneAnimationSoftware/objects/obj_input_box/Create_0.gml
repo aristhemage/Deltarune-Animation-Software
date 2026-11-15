@@ -1,6 +1,7 @@
 selected = false;
 image_xscale = 5;
 image_yscale = 5;
+depth = -9999
 
 hover = false;
 blink_timer = 0;

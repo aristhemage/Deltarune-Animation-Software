@@ -31,3 +31,8 @@ if(box != -1){
 	box.owner = id;
 }
 
+// Update the master list
+if(!array_contains(obj_master.current_actors,actor_id)){
+	array_push(obj_master.current_actors,actor_id);
+}
+
