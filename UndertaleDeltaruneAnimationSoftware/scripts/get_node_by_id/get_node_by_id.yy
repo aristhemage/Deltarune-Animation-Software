@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"get_node_by_id",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"get_node_by_id",
+  "parent":{
+    "name":"GUI",
+    "path":"folders/Scripts/Frontend/GUI.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

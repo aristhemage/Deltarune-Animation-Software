@@ -14,7 +14,7 @@ if(keyboard_check_pressed(vk_enter) && line_no < 2){
 	lastpos = string_length(txt[0])
 }
 
-show_debug_message(lines)
+//show_debug_message(lines)
 
 
 

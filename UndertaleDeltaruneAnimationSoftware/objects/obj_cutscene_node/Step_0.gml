@@ -3,12 +3,14 @@ if(!loaded){
 	switch(type){
 		case ACTION.START_NODE:
 			sprite_index = spr_play;
+			linked_to = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][0];
 		break;
 		case ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT:
 			sprite_index = spr_move_actor_direct_checkpoint;
 			actor_name = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][0];	
 			checkpoint_name = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][1];	
 			spd = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][2];	
+			linked_to = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][3];	
 		break;
 	}
 	loaded = true;
@@ -114,11 +116,14 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 	if(double_tap_timer > 0){
 		double_tap_timer--;	
 		if(mouse_check_button_pressed(mb_left)){
-			var gui_box = -1;
+			gui_box = -1;
 			if(type != ACTION.START_NODE){
-				gui_box = create_guibox(spr_action_box,x+100,y+32,BOXTYPE.BACKGROUND,false,false,true,,-2000);
+				var special_destroy_func = function () {instance_destroy(obj_link_button)}
+				gui_box = create_guibox(spr_action_box,x+100,y+32,BOXTYPE.BACKGROUND,false,false,true,special_destroy_func,-2000);
 				gui_box.image_xscale = 4;
 				gui_box.image_yscale = 6;
+				
+				link_box = instance_create_depth(x+270,y+330,-9999,obj_link_button,{image_xscale : 0.5, image_yscale :0.5, owner: id});
 			}
 			
 			// Node options
@@ -174,11 +179,24 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 	}
 }
 
+// Linking
+if(linking){
+	if(mouse_check_button_released(mb_left)){
+		var other_node = instance_place(window_mouse_get_x(),window_mouse_get_y(),obj_cutscene_node)
+		if(other_node != noone){
+			if(other_node != id && other_node.node_id != 0){
+				linked_to = other_node.node_id;	
+			}
+		}
+	linking = false;
+	}
+}
 // Save to data
 switch(type){
 	case ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT:
-		data = [actor_name,checkpoint_name,spd]
+		data = [actor_name,checkpoint_name,spd,linked_to]
 	break;
 }
+
 
 

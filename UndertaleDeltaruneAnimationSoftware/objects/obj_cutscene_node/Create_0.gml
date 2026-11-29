@@ -17,3 +17,7 @@ dy_select = 0;
 
 double_tap_timer = 0;
 
+gui_box = -1;
+
+linking = false;
+linked_to = noone;

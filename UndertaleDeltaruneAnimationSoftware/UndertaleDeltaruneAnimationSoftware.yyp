@@ -67,7 +67,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"UndertaleDeltaruneAnimationSoftware",
   "resources":[
@@ -100,6 +100,7 @@
     {"id":{"name":"obj_guibox_factory","path":"objects/obj_guibox_factory/obj_guibox_factory.yy",},},
     {"id":{"name":"obj_guibox","path":"objects/obj_guibox/obj_guibox.yy",},},
     {"id":{"name":"obj_input_box","path":"objects/obj_input_box/obj_input_box.yy",},},
+    {"id":{"name":"obj_link_button","path":"objects/obj_link_button/obj_link_button.yy",},},
     {"id":{"name":"obj_master","path":"objects/obj_master/obj_master.yy",},},
     {"id":{"name":"obj_mouse_debug","path":"objects/obj_mouse_debug/obj_mouse_debug.yy",},},
     {"id":{"name":"obj_remove_action_button","path":"objects/obj_remove_action_button/obj_remove_action_button.yy",},},
@@ -128,6 +129,7 @@
     {"id":{"name":"get_box_by_id","path":"scripts/get_box_by_id/get_box_by_id.yy",},},
     {"id":{"name":"get_checkpoint_by_id","path":"scripts/get_checkpoint_by_id/get_checkpoint_by_id.yy",},},
     {"id":{"name":"get_command_info_temp","path":"scripts/get_command_info_temp/get_command_info_temp.yy",},},
+    {"id":{"name":"get_node_by_id","path":"scripts/get_node_by_id/get_node_by_id.yy",},},
     {"id":{"name":"gui_mouse_hover_sprite","path":"scripts/gui_mouse_hover_sprite/gui_mouse_hover_sprite.yy",},},
     {"id":{"name":"handle_input_key","path":"scripts/handle_input_key/handle_input_key.yy",},},
     {"id":{"name":"hex_to_col","path":"scripts/hex_to_col/hex_to_col.yy",},},
@@ -166,6 +168,7 @@
     {"id":{"name":"spr_face_susie","path":"sprites/spr_face_susie/spr_face_susie.yy",},},
     {"id":{"name":"spr_grey_textbox","path":"sprites/spr_grey_textbox/spr_grey_textbox.yy",},},
     {"id":{"name":"spr_lightworld_textbox","path":"sprites/spr_lightworld_textbox/spr_lightworld_textbox.yy",},},
+    {"id":{"name":"spr_link","path":"sprites/spr_link/spr_link.yy",},},
     {"id":{"name":"spr_move_actor_direct_checkpoint","path":"sprites/spr_move_actor_direct_checkpoint/spr_move_actor_direct_checkpoint.yy",},},
     {"id":{"name":"spr_open_cutscene","path":"sprites/spr_open_cutscene/spr_open_cutscene.yy",},},
     {"id":{"name":"spr_play","path":"sprites/spr_play/spr_play.yy",},},
