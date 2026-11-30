@@ -56,6 +56,7 @@ if(selected){
 			}
 			cutscene_box = create_guibox(spr_action_box,window_get_width()/2,130,BOXTYPE.BACKGROUND,false,false,true, special_destroy_function);
 			instance_create_depth(x,y,1,obj_cutscene_factory,{owner:cutscene_box});
+			instance_create_depth(window_get_width()/1.1,window_get_height()-170,-100,obj_node_deleter)
 			cutscene_box.image_xscale = 11
 			cutscene_box.image_yscale = 13
 			obj_master.cutscene_open = true;	
