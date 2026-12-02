@@ -23,7 +23,7 @@ if(!instance_exists(owner)){
 }
 
 // Within box of main Cutscene GUI
-with(owner){
+with(obj_cutscene_factory.owner ){
 	if(gui_mouse_hover_sprite(_x,_y,spr_action_box)){
 		other.hover = true;
 	}else{
@@ -114,13 +114,13 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 		double_tap_timer = 10;
 	}
 
-	if(double_tap_timer > 0){
-		double_tap_timer--;	
+	if(double_tap_timer > 0 && !place_meeting(x,y,obj_cutscene_node)){
 		if(mouse_check_button_pressed(mb_left)){
-			gui_box = -1;
+			if(instance_exists(gui_box)){ instance_destroy(gui_box); instance_destroy(obj_link_button); }
+			gui_box = noone;
 			if(type != ACTION.START_NODE){
-				var special_destroy_func = function () {instance_destroy(obj_link_button)}
-				gui_box = create_guibox(spr_action_box,x+100,y+32,BOXTYPE.BACKGROUND,false,false,true,special_destroy_func,-2000);
+				
+				gui_box = create_guibox(spr_action_box,x+100,y+32,BOXTYPE.BACKGROUND,false,false,true,,-2000);
 				gui_box.image_xscale = 4;
 				gui_box.image_yscale = 6;
 				
@@ -179,7 +179,7 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 		}
 	}
 }
-
+double_tap_timer--;
 // Linking
 if(linking){
 	if(mouse_check_button_released(mb_left)){

@@ -7,6 +7,13 @@ if(snap_to_gui){
 	pos = [x,y]	
 }
 
+// Destroy if owner is gone
+if (!instance_exists(owner)) {
+    instance_destroy();
+}else{
+	follow_original_owner();
+}
+
 var _mouse_gui_x = device_mouse_x_to_gui(0);
 
 var text_x = pos[0] + text_offset;
@@ -173,11 +180,5 @@ if(variable_instance_exists(id,"special_action")){
 	special_action();	
 }
 
-// Destroy if owner is gone
-if (!instance_exists(owner)) {
-    instance_destroy();
-}else{
-	follow_original_owner();
-}
 
 
