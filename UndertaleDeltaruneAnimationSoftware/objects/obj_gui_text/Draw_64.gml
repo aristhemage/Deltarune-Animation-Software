@@ -1,6 +1,7 @@
 draw_set_font(font);
 draw_set_colour(col);
 draw_set_halign(origin);
+draw_set_valign(fa_top);
 var pos = world_to_gui(x,y)
 
 if(!snap_to_gui){

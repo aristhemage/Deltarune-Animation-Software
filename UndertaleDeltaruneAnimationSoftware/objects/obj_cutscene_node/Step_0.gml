@@ -82,10 +82,11 @@ if(dragging){
 // Selecting it
 if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 	image_index = 1;	
-	if(mouse_check_button_pressed(mb_left)){
+	if(mouse_check_button_pressed(mb_left) || spawn_selected){
 		dx_select = window_mouse_get_x() - x;
 		dy_select = window_mouse_get_y() - y;
 		selected = true;
+		spawn_selected = false;
 		obj_master.node_selected = id;
 	}
 }else{
@@ -99,7 +100,7 @@ if(selected){
 	}
 }
 
-if(!mouse_check_button(mb_left)){
+if(mouse_check_button_released(mb_left)){
 	selected = false;	
 	if(obj_master.node_selected == id){
 		obj_master.node_selected = noone;	

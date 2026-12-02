@@ -205,4 +205,6 @@ colours = [
 node_selected = noone;
 cutscene_data = [];
 current_actors = [];
-current_checkpoints = []
+current_checkpoints = [];
+
+node_list = [["Move actor to checkpoint directly",spr_move_actor_direct_checkpoint, wrap_text("Moves an actor to a checkpoint directly"), ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT,["","",1,noone]]]

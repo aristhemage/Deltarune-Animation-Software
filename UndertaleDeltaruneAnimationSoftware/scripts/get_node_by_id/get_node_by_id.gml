@@ -9,6 +9,6 @@ function get_node_by_id(_node_id){
 		show_debug_message("Node " + string(_node_id) + " set as -1 or noone!")
 		return noone;
 	}
-	show_debug_message("Node " + string(_node_id) + " not found!")
+	//show_debug_message("Node " + string(_node_id) + " not found!")
     return noone;
 }

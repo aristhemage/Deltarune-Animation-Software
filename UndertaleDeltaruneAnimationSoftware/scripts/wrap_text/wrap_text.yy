@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"wrap_text",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"wrap_text",
+  "parent":{
+    "name":"Text",
+    "path":"folders/Scripts/Backend/Text.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

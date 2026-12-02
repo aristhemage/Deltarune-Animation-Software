@@ -46,25 +46,45 @@ if(hover && mouse_check_button_pressed(mb_left)){
 	}
 }
 
+// Just click
 if(selected){
 	// Open Cutscene editor
-	if(type == BOXTYPE.OPEN_CUTSCENE){
+	switch(type){
+	case BOXTYPE.OPEN_CUTSCENE:
 		selected = false;
 		if(!obj_master.cutscene_open){
 			var special_destroy_function = function (){
-				obj_master.cutscene_open = false
+				obj_master.cutscene_open = false;
 			}
-			cutscene_box = create_guibox(spr_action_box,window_get_width()/2,130,BOXTYPE.BACKGROUND,false,false,true, special_destroy_function);
+
+			cutscene_box = create_guibox(spr_action_box,window_get_width()/2,130,BOXTYPE.BACKGROUND,false,false,true,special_destroy_function);
 			instance_create_depth(x,y,1,obj_cutscene_factory,{owner:cutscene_box});
-			instance_create_depth(window_get_width()/1.1,window_get_height()-170,-100,obj_node_deleter)
-			cutscene_box.image_xscale = 11
-			cutscene_box.image_yscale = 13
-			obj_master.cutscene_open = true;	
+			instance_create_depth(window_get_width()/1.1,window_get_height()-170,-100,obj_node_deleter);
+			cutscene_box.image_xscale = 11;
+			cutscene_box.image_yscale = 13;
+
+			var add_box = create_guibox(spr_add,window_get_width()/2.1,70,BOXTYPE.ADD_ACTION,true,true,false,,-1000);
+			obj_master.cutscene_open = true;
 		}else{
-			instance_destroy(cutscene_box)	
+			instance_destroy(cutscene_box);
 			obj_master.cutscene_open = false;
-		}	
-	}	
+		}
+	break;
+
+	case BOXTYPE.ADD_ACTION:
+		selected = false;
+		if(instance_exists(obj_node_spawner)){
+				obj_node_spawner.retract = true;	
+		}else{
+			for(var i = 0; i < array_length(obj_master.node_list); i++){
+				var __x = window_get_width()/2.1;
+				var __y = 130;
+				instance_create_depth(__x,__y,-1000,obj_node_spawner,{sprite_index : obj_master.node_list[i][1], name: obj_master.node_list[i][0], desc : obj_master.node_list[i][2], y_dest : _y + 100 + (i*100), owner: id, type : obj_master.node_list[i][3], data: obj_master.node_list[i][4] })
+			}
+		}
+		
+	break;
+	}
 }
 
 // Kill boxes in some scenarios
@@ -89,5 +109,10 @@ if (variable_instance_exists(id, "owner")) {
 // Fix the mouse in certain cenarios
 if(confirm_key && window_get_cursor() == cr_none){
 	cursor_controller(cr_arrow,true)	
+}
+
+// Kill certain boxes
+if(type == BOXTYPE.ADD_ACTION && !obj_master.cutscene_open){
+	instance_destroy();
 }
 
