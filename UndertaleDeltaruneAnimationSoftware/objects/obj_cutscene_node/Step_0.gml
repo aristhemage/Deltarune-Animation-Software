@@ -125,6 +125,9 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 				gui_box.image_yscale = 6;
 				
 				link_box = instance_create_depth(x+270,y+330,-9999,obj_link_button,{image_xscale : 0.5, image_yscale :0.5, owner: id});
+			}else{
+				linked_to = noone
+				linking = true;	
 			}
 			
 			// Node options
@@ -180,8 +183,14 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 	}
 }
 double_tap_timer--;
+
 // Linking
 if(linking){
+	
+	// If let go of mouse, check if its a node user is clicking on, if so, make sure its not self or
+	// Starting node (Always 0), if its the starting node, always be linking until right click or link.
+	if(mouse_check_button_released(mb_right)) linking = false;
+	
 	if(mouse_check_button_released(mb_left)){
 		var other_node = instance_place(window_mouse_get_x(),window_mouse_get_y(),obj_cutscene_node)
 		if(other_node != noone){
@@ -189,7 +198,14 @@ if(linking){
 				linked_to = other_node.node_id;	
 			}
 		}
-	linking = false;
+		if(type != ACTION.START_NODE) {linking = false;}else{
+			if(other_node != noone){
+				if(linked_to = other_node.node_id){
+					linking = false;	
+				}
+			}
+			
+		}
 	}
 }
 // Save to data
