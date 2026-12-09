@@ -7,4 +7,3 @@ if array_equals(obj_master.cutscene_data,[]){
 	}
 }
 
-cutscene_active = false;

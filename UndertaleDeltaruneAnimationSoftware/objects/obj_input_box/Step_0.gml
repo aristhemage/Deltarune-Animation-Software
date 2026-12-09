@@ -1,6 +1,9 @@
 if(!variable_instance_exists(id,"snap_to_gui")){
 	snap_to_gui = false;	
 }
+if (!variable_instance_exists(id, "numbers_only")) {
+    numbers_only = false;
+}
 
 var pos = world_to_gui(x, y);
 if(snap_to_gui){

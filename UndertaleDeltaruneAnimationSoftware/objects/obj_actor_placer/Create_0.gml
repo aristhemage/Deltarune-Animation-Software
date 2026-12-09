@@ -8,3 +8,5 @@ character_selected = "";
 sprite_selected = "";
 results = [];
 image_speed = 0;
+fade_in = false;
+fade_spd = 0.05;
