@@ -26,6 +26,6 @@ if(!instance_exists(owner)){
 }
 
 if(hover && mouse_check_button_pressed(mb_left)){
-	var node = create_cutscene_node(window_mouse_get_x()-32,window_mouse_get_y()-32,type,array_length(obj_master.cutscene_data),data,true,true)	
+	var node = create_cutscene_node(window_mouse_get_x()-32,window_mouse_get_y()-32,type,array_length(obj_master.cutscene_data),data,true,true,canvas_owner)	
 	obj_master.node_selected = node;
 }

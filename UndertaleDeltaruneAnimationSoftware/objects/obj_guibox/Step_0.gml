@@ -57,13 +57,14 @@ if(selected){
 				obj_master.cutscene_open = false;
 			}
 
-			cutscene_box = create_guibox(spr_action_box,window_get_width()/2,130,BOXTYPE.BACKGROUND,false,false,true,special_destroy_function);
+			cutscene_box = create_guibox(spr_action_box,window_get_width()/2,130,BOXTYPE.BACKGROUND,false,false,false,special_destroy_function);
 			instance_create_depth(x,y,1,obj_cutscene_factory,{owner:cutscene_box});
 			instance_create_depth(window_get_width()/1.1,window_get_height()-170,-100,obj_node_deleter);
 			cutscene_box.image_xscale = 11;
 			cutscene_box.image_yscale = 13;
 
 			var add_box = create_guibox(spr_add,window_get_width()/2.1,70,BOXTYPE.ADD_ACTION,true,true,false,,-1000);
+			add_box.canvas_owner = cutscene_box;
 			obj_master.cutscene_open = true;
 		}else{
 			instance_destroy(cutscene_box);
@@ -79,7 +80,7 @@ if(selected){
 			for(var i = 0; i < array_length(obj_master.node_list); i++){
 				var __x = window_get_width()/2.1;
 				var __y = 130;
-				instance_create_depth(__x,__y,-1000,obj_node_spawner,{sprite_index : obj_master.node_list[i][1], name: obj_master.node_list[i][0], desc : obj_master.node_list[i][2], y_dest : _y + 100 + (i*100), owner: id, type : obj_master.node_list[i][3], data: obj_master.node_list[i][4] })
+				instance_create_depth(__x,__y,-1000,obj_node_spawner,{sprite_index : obj_master.node_list[i][1], name: obj_master.node_list[i][0], desc : obj_master.node_list[i][2], y_dest : _y + 100 + (i*100), owner: id, canvas_owner: canvas_owner, type : obj_master.node_list[i][3], data: obj_master.node_list[i][4] })
 			}
 		}
 		

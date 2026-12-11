@@ -23,7 +23,7 @@ if(!instance_exists(owner)){
 }
 
 // Within box of main Cutscene GUI
-with(obj_cutscene_factory.owner ){
+with(owner){
 	if(gui_mouse_hover_sprite(_x,_y,spr_action_box)){
 		other.hover = true;
 	}else{

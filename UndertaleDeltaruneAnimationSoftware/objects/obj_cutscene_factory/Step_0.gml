@@ -1,3 +1,9 @@
+// Remove this editor factory when its cutscene window is closed.
+if (!instance_exists(owner)) {
+	instance_destroy();
+	exit;
+}
+
 //Debug, TODO: Transfer to real
 if(keyboard_check_released(vk_space)){
 	// Delete previous actors and checkpoints
