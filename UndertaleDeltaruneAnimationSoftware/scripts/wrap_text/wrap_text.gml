@@ -1,4 +1,4 @@
-function wrap_text(_text, _max_width = 400){
+function wrap_text(_text, _max_width = 390){
 	var words = string_split(_text, " ");
 	var result = "";
 	var current_line = "";

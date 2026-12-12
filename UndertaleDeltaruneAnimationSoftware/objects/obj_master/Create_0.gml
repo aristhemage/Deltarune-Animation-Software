@@ -207,4 +207,7 @@ cutscene_data = [];
 current_actors = [];
 current_checkpoints = [];
 
-node_list = [["Move actor to checkpoint directly",spr_move_actor_direct_checkpoint, wrap_text("Moves an actor to a checkpoint directly"), ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT,["","",1,noone]]]
+node_list = [["Move actor to checkpoint directly",spr_move_actor_direct_checkpoint, wrap_text("Moves an actor to a checkpoint directly"), ACTION.MOVE_ACTOR_DIRECT_CHECKPOINT,["","",1,noone]],
+			 ["Create Dialouge", spr_create_dialouge,wrap_text("Creates dialouge on the screen, see the dialouge documentation section for more info"), ACTION.DISPLAY_TEXT,["",snd_text,false,1,90,false,-1, -1,2,false,-1,-1,-1,false]]
+			 
+			 ]

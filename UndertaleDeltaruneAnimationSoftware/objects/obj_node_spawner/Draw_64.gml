@@ -29,6 +29,8 @@ if(hover){
 	
 	draw_sprite_ext(spr_action_box,0,x + 140,y , 8,2,0,c_white,1);	
 	draw_text_transformed(x+100,y+25,name,0.5,0.5,0)
-	draw_text_transformed(x+100,y+50,desc,0.4,0.4,0)
+	
+	draw_set_valign(fa_top)
+	draw_text_transformed(x+100,y+25,desc,0.45,0.45,0)
 	
 }

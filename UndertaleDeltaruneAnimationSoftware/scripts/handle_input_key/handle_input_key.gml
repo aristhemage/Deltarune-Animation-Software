@@ -197,15 +197,28 @@ function handle_input_key(key) {
 	// Ignore modifier and special keys
 	if (ctrl || key == vk_shift || key == vk_control || key == vk_alt) return;
 
+	// Check for special keys
+	var is_special_key = (key == 189 || key == 219 || key == 221);
+
+	// Reject special keys if they aren't enabled
+	if (is_special_key && !allow_special) return;
+
 	// Only allow printable keys
-	if (key < 32 || (key > 40 && key < 48) || (key > 57 && key < 65) || (key > 90 && key < 96) || key > 111) {
-		return;
+	if (!is_special_key) {
+		if (key < 32 || (key > 40 && key < 48) || (key > 57 && key < 65) || (key > 90 && key < 96) || key > 111) {
+			return;
+		}
 	}
 
 	// Type regular characters
 	var char = keyboard_lastchar;
 
 	if (string_length(char) == 1 && ord(char) >= 32) {
+
+		// Only allow specific special characters
+		if (is_special_key && char != "_" && char != "[" && char != "]") {
+			return;
+		}
 
 		var new_input = input;
 		var insert_pos = cursor_pos;

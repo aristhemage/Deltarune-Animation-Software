@@ -3,7 +3,11 @@ if(!variable_instance_exists(id,"snap_to_gui")){
 }
 if (!variable_instance_exists(id, "numbers_only")) {
     numbers_only = false;
+	allow_special = false;
 }
+
+
+
 
 var pos = world_to_gui(x, y);
 if(snap_to_gui){
@@ -99,6 +103,7 @@ if (mouse_check_button_released(mb_left)) {
     dragging = false;
 }
 
+max_text_width = sprite_get_width(sprite_index) * image_xscale - text_offset * 2;
 // Keyboard repeat
 if (selected) {
     if (repeat_key != vk_nokey) {

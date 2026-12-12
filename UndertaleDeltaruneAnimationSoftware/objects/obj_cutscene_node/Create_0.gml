@@ -22,3 +22,6 @@ gui_box = noone;
 
 linking = false;
 linked_to = noone;
+
+// Used for text boxes
+txt = ""

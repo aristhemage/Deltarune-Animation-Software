@@ -5,7 +5,7 @@ if (!instance_exists(owner)) {
 }
 
 //Debug, TODO: Transfer to real
-if(keyboard_check_released(vk_space)){
+if(keyboard_check_released(vk_space) && obj_master.debug){
 	// Delete previous actors and checkpoints
 	with(obj_actor) {instance_destroy();}
 	with(obj_checkpoint) {instance_destroy();}
@@ -52,7 +52,7 @@ if(keyboard_check_released(vk_space)){
 
 }
 
-if(keyboard_check_released(vk_escape)){
+if(keyboard_check_released(vk_escape) && obj_master.debug){
 	// Delete previous actors and checkpoints
 	with(obj_actor) {instance_destroy();}
 	with(obj_checkpoint) {instance_destroy();}

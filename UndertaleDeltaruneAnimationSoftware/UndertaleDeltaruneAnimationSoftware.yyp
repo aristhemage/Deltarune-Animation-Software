@@ -163,6 +163,7 @@
     {"id":{"name":"spr_code","path":"sprites/spr_code/spr_code.yy",},},
     {"id":{"name":"spr_create_actor","path":"sprites/spr_create_actor/spr_create_actor.yy",},},
     {"id":{"name":"spr_create_checkpoint","path":"sprites/spr_create_checkpoint/spr_create_checkpoint.yy",},},
+    {"id":{"name":"spr_create_dialouge","path":"sprites/spr_create_dialouge/spr_create_dialouge.yy",},},
     {"id":{"name":"spr_crosshair","path":"sprites/spr_crosshair/spr_crosshair.yy",},},
     {"id":{"name":"spr_darkworld_textbox","path":"sprites/spr_darkworld_textbox/spr_darkworld_textbox.yy",},},
     {"id":{"name":"spr_dummy","path":"sprites/spr_dummy/spr_dummy.yy",},},

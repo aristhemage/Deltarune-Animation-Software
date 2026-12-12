@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Buttons",
-    "path":"folders/Sprites/Animation Software Sprites/Buttons.yy",
+    "name":"Cutscene GUI",
+    "path":"folders/Sprites/Cutscene GUI.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

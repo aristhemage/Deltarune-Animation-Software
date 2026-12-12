@@ -12,6 +12,9 @@ if(!loaded){
 			spd = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][2];	
 			linked_to = obj_master.cutscene_data[node_id][CUT_DATA_TYPE.DATA][3];	
 		break;
+		case ACTION.DISPLAY_TEXT:
+			sprite_index = spr_create_dialouge
+		break;
 	}
 	loaded = true;
 }
@@ -175,8 +178,26 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 
 				        node.spd = input;
 				    },
-				    ,,,true
+				    ,,,true,true
 				);
+				break;
+				case ACTION.DISPLAY_TEXT:
+					// Display Text
+					gui_box.image_xscale = 6
+					create_gui_text(x + 70, y + 32, "Display Text", -3000, 0.5, fa_left, , , gui_box, true);
+					var input_box = create_input_box( x + 70,y + 70,gui_box,txt,
+				    function() {
+				        var node = owner.owner;
+
+				        if (!instance_exists(node)) return;
+
+				        node.txt = input;
+				    },
+				    ,,,true,,true
+				);
+				
+				input_box.image_yscale = 10;
+				input_box.image_xscale = 11;
 				break;
 			}
 		}
