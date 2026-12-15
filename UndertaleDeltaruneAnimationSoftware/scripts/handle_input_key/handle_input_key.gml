@@ -1,3 +1,95 @@
+// Build wrapped display text and map its cursor positions back to the stored input
+// Girl I dont know I just work here. This multi line bs is too much for my brain
+function input_box_build_layout(_text, _max_width, _text_scale) {
+	draw_set_font(fnt_text);
+
+	var text_length = string_length(_text);
+	var display_text = "";
+	
+	// Maps each original input position to its position in the wrapped text.
+	var cursor_x = array_create(text_length + 2, 0);
+	var cursor_line = array_create(text_length + 2, 0);
+	var line = 0;
+	var line_width = 0;
+	cursor_x[1] = 0;
+	cursor_line[1] = 0;
+
+	for (var i = 1; i <= text_length; i++) {
+		var ch = string_char_at(_text, i);
+
+		if (ch == "\n") {
+			// Keep user entered newlines and start the next source position on a new line.
+			// Not sure if i'll ever allow it, maybe? I'm thinking about it.
+			display_text += "\n";
+			line++;
+			line_width = 0;
+			cursor_x[i + 1] = 0;
+			cursor_line[i + 1] = line;
+			continue;
+		}
+
+		// Prefer moving a whole word to the next line when it fits there.
+		var wrap_at_space = false;
+		if (ch == " " && line_width > 0) {
+			// Measure the upcoming word too, so a space can move the whole word down
+			// instead of leaving it split across lines.
+			var word_end = i + 1;
+			while (word_end <= text_length) {
+				var word_char = string_char_at(_text, word_end);
+				if (word_char == " " || word_char == "\n") break;
+				word_end++;
+			}
+			var next_word = string_copy(_text, i + 1, word_end - i - 1);
+			var space_and_word_width = string_width(" " + next_word) * _text_scale;
+			wrap_at_space = (line_width + space_and_word_width > _max_width);
+		}
+
+		if (wrap_at_space) {
+			// The source space stays in _text, but is shown as a line break. Map the
+			// cursor position after that space to the start of the next display line.
+			display_text += "\n";
+			line++;
+			line_width = 0;
+			cursor_x[i + 1] = 0;
+			cursor_line[i + 1] = line;
+			continue;
+		}
+
+		var char_width = string_width(ch) * _text_scale;
+		if (line_width > 0 && line_width + char_width > _max_width) {
+			// If a word itself is wider than the field, break before this character
+			// so long unbroken strings can still wrap.
+			display_text += "\n";
+			line++;
+			line_width = 0;
+			cursor_x[i] = 0;
+			cursor_line[i] = line;
+		}
+
+		display_text += ch;
+		line_width += char_width;
+		// Stores the cursor position for mouse placement, drawing, and selection.
+		// I'm so burned out by this part of the project if it doesn't work im going to scream.
+		cursor_x[i + 1] = line_width;
+		cursor_line[i + 1] = line;
+	}
+
+	var line_count = line + 1;
+
+	return { text: display_text, line_count: line_count, cursor_x: cursor_x,
+		cursor_line: cursor_line, source_length: text_length };
+}
+
+// Convert a mouse position on a wrapped line back to the original thingy
+function input_box_cursor_at(_layout, _local_x, _line_index) {
+	var cursor = _layout.source_length + 1;
+	for (var i = 1; i <= _layout.source_length + 1; i++) {
+		if (_layout.cursor_line[i] == _line_index && _local_x >= _layout.cursor_x[i]) {
+			cursor = i;
+		}
+	}
+	return cursor;
+}
 
 function handle_input_key(key) {
 
@@ -5,6 +97,11 @@ function handle_input_key(key) {
 
 	var ctrl = keyboard_check(vk_control);
 	var shift = keyboard_check(vk_shift);
+	var multi_line = image_yscale > 5;
+	draw_set_font(fnt_text);
+	var input_max_width = sprite_get_width(sprite_index) * image_xscale - text_offset * 2;
+	var line_height = max(1, string_height("A") * text_scale);
+	var max_lines = max(1, floor(sprite_get_height(sprite_index) * image_yscale / max(1, line_height)));
 
 	var start_pos = min(selection_start, selection_end);
 	var end_pos = max(selection_start, selection_end);
@@ -59,12 +156,13 @@ function handle_input_key(key) {
 			insert_pos = start_pos;
 		}
 
-		// Insert as much text as fits
+		// Insert text while keeping it within the visible field height.
 		var inserted = "";
 
 		for (var i = 1; i <= string_length(pasted); i++) {
 
 			var char = string_char_at(pasted, i);
+			if (char == "\r") continue;
 
 			if (numbers_only) {
 				var is_digit = (ord(char) >= 48 && ord(char) <= 57);
@@ -79,7 +177,11 @@ function handle_input_key(key) {
 				insert_pos
 			);
 
-			if (string_width(candidate) * text_scale > max_text_width) {
+			if (multi_line) {
+				// Use the big idiot up at the top of the file.
+				var paste_layout = input_box_build_layout(candidate, input_max_width, text_scale);
+				if (paste_layout.line_count > max_lines) break;
+			} else if (string_width(candidate) * text_scale > input_max_width) {
 				break;
 			}
 
@@ -241,7 +343,16 @@ function handle_input_key(key) {
 
 		draw_set_font(fnt_text);
 
-		if (string_width(candidate) * text_scale <= max_text_width) {
+		var candidate_fits = false;
+		if (multi_line) {
+			// Use the big idiot up at the top of the file.
+			var candidate_layout = input_box_build_layout(candidate, input_max_width, text_scale);
+			candidate_fits = candidate_layout.line_count <= max_lines;
+		} else {
+			candidate_fits = string_width(candidate) * text_scale <= input_max_width;
+		}
+
+		if (candidate_fits) {
 
 			input = candidate;
 

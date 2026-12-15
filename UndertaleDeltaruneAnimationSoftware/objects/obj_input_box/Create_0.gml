@@ -18,6 +18,9 @@ text_scale = 0.5;
 text_offset = 8;
 
 // Calculate maximum text width
+draw_set_font(fnt_text);
+line_height = string_height("A") * text_scale;
+num_lines = max(1, floor(sprite_get_height(sprite_index) * image_yscale / max(1, line_height)));
 max_text_width = sprite_get_width(sprite_index) * image_xscale - text_offset * 2;
 
 // Keyboard repeat
@@ -33,3 +36,5 @@ previous_input = ""
 // For searching
 results = [];
 result_boxes = [];
+
+

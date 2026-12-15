@@ -22,8 +22,20 @@ if (!instance_exists(owner)) {
 }
 
 var _mouse_gui_x = device_mouse_x_to_gui(0);
+var _mouse_gui_y = device_mouse_y_to_gui(0);
 
 var text_x = pos[0] + text_offset;
+draw_set_font(fnt_text);
+line_height = max(1, string_height("A") * text_scale);
+num_lines = max(1, floor(sprite_get_height(sprite_index) * image_yscale / line_height));
+max_text_width = sprite_get_width(sprite_index) * image_xscale - text_offset * 2;
+var multi_line = image_yscale > 5;
+var display_input = input;
+var input_layout;
+if (multi_line) {
+	input_layout = input_box_build_layout(input, max_text_width, text_scale);
+	display_input = input_layout.text;
+}
 
 // Check mouse hover
 var hovering = gui_mouse_hover_sprite(pos[0], pos[1], sprite_index);
@@ -49,6 +61,10 @@ if (mouse_check_button_pressed(mb_left)) {
         var local_x = (_mouse_gui_x - text_x) / text_scale;
 
         cursor_pos = 1;
+		if (multi_line) {
+			var line_index = floor(max(0, _mouse_gui_y - pos[1]) / line_height);
+			cursor_pos = input_box_cursor_at(input_layout, local_x, line_index);
+		} else {
 			
         for (var i = 1; i <= string_length(input); i++) {
             var char_width = string_width(string_copy(input, 1, i));
@@ -57,6 +73,7 @@ if (mouse_check_button_pressed(mb_left)) {
                 cursor_pos = i + 1;
             }
         }
+		}
 
         selection_start = cursor_pos;
         selection_end = cursor_pos;
@@ -88,12 +105,17 @@ if (dragging && mouse_check_button(mb_left)) {
     var local_x = (_mouse_gui_x - text_x) / text_scale;
 
     cursor_pos = 1;
+	if (multi_line) {
+		var line_index = floor(max(0, _mouse_gui_y - pos[1]) / line_height);
+		cursor_pos = input_box_cursor_at(input_layout, local_x, line_index);
+	} else {
 
     for (var i = 1; i <= string_length(input); i++) {
         if (local_x >= string_width(string_copy(input, 1, i))) {
             cursor_pos = i + 1;
         }
     }
+	}
 
     selection_end = cursor_pos;
 }
@@ -102,8 +124,6 @@ if (dragging && mouse_check_button(mb_left)) {
 if (mouse_check_button_released(mb_left)) {
     dragging = false;
 }
-
-max_text_width = sprite_get_width(sprite_index) * image_xscale - text_offset * 2;
 // Keyboard repeat
 if (selected) {
     if (repeat_key != vk_nokey) {

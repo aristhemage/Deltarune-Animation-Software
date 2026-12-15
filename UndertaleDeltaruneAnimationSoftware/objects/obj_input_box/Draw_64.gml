@@ -7,6 +7,15 @@ var text_x = pos[0] + text_offset;
 var text_y = pos[1];
 
 draw_set_font(fnt_text);
+var multi_line = image_yscale > 5;
+max_text_width = sprite_get_width(sprite_index) * image_xscale - text_offset * 2;
+var display_input = input;
+var input_layout;
+if (multi_line) {
+	input_layout = input_box_build_layout(input, max_text_width, text_scale);
+	display_input = input_layout.text;
+}
+var line_height = max(1, string_height("A") * text_scale);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 
@@ -18,22 +27,30 @@ if (selected && selection_start != selection_end) {
 
     var start_pos = min(selection_start, selection_end);
     var end_pos = max(selection_start, selection_end);
-
-    var before = string_copy(input, 1, start_pos - 1);
-    var highlighted = string_copy(input, start_pos, end_pos - start_pos);
-
-    var highlight_x = text_x + string_width(before) * text_scale;
-    var highlight_w = string_width(highlighted) * text_scale;
-
     draw_set_colour(c_blue);
-
-    draw_rectangle(highlight_x, text_y, highlight_x + highlight_w, text_y + string_height("A") * text_scale, false);
+	if (multi_line) {
+		var selection_line = 0;
+		for (var i = start_pos; i < end_pos; i++) {
+			var ch = string_char_at(input, i);
+			if (ch == "\n" || input_layout.cursor_line[i] != input_layout.cursor_line[i + 1]) continue;
+			var char_width = string_width(ch) * text_scale;
+			var selection_x = text_x + input_layout.cursor_x[i];
+			selection_line = input_layout.cursor_line[i];
+			draw_rectangle(selection_x, text_y + selection_line * line_height, selection_x + char_width, text_y + (selection_line + 1) * line_height, false);
+		}
+	} else {
+		var before = string_copy(input, 1, start_pos - 1);
+		var highlighted = string_copy(input, start_pos, end_pos - start_pos);
+		var highlight_x = text_x + string_width(before) * text_scale;
+		var highlight_w = string_width(highlighted) * text_scale;
+		draw_rectangle(highlight_x, text_y, highlight_x + highlight_w, text_y + line_height, false);
+	}
 }
 
 // Draw text
 draw_set_colour(c_white);
 
-draw_text_transformed(text_x, text_y, input, text_scale, text_scale, 0);
+draw_text_transformed(text_x, text_y, display_input, text_scale, text_scale, 0);
 
 // Draw blinking cursor
 if (selected) {
@@ -47,13 +64,22 @@ if (selected) {
 
     if (vis) {
 
-        var before_cursor = string_copy(input, 1, cursor_pos - 1);
-
-        var cursor_x = text_x + string_width(before_cursor) * text_scale;
+		var cursor_line = 0;
+		var cursor_x = text_x;
+		var cursor_y = text_y;
+		if (multi_line) {
+			var cursor_index = clamp(cursor_pos, 1, input_layout.source_length + 1);
+			cursor_line = input_layout.cursor_line[cursor_index];
+			cursor_x += input_layout.cursor_x[cursor_index];
+			cursor_y += cursor_line * line_height;
+		} else {
+			var before_cursor = string_copy(input, 1, cursor_pos - 1);
+			cursor_x += string_width(before_cursor) * text_scale;
+		}
 
         draw_set_colour(c_white);
 
-        draw_line(cursor_x, text_y, cursor_x, text_y + string_height("A") * text_scale);
+        draw_line(cursor_x, cursor_y, cursor_x, cursor_y + line_height);
     }
 }
 

@@ -184,8 +184,11 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 				case ACTION.DISPLAY_TEXT:
 					// Display Text
 					gui_box.image_xscale = 6
-					create_gui_text(x + 70, y + 32, "Display Text", -3000, 0.5, fa_left, , , gui_box, true);
-					var input_box = create_input_box( x + 70,y + 70,gui_box,txt,
+					gui_box.image_yscale = 10;
+					link_box.y = y
+					link_box.x = x + 250
+					create_gui_text(x + 70, y , "Display Text", -3000, 0.5, fa_left, , , gui_box, true);
+					var input_box = create_input_box( x + 70,y + 45,gui_box,txt,
 				    function() {
 				        var node = owner.owner;
 
@@ -196,7 +199,7 @@ if(gui_mouse_hover_sprite(x,y,spr_action_box)){
 				    ,,,true,,true
 				);
 				
-				input_box.image_yscale = 10;
+				input_box.image_yscale = 25;
 				input_box.image_xscale = 11;
 				break;
 			}
